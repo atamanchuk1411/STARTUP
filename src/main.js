@@ -105,3 +105,76 @@ window.addEventListener("scroll", () => {
         }
     });
 });
+
+const prev = document.querySelector(".greyBox");
+const next = document.querySelector(".greyBox2");
+let move = 0;
+
+function start() {
+    const cardList = document.querySelectorAll(".men > div");
+    const cards = [];
+    for (let i = 0; i < cardList.length; i++) {
+        cards.push(cardList[i]);
+    }
+    return cards;
+}
+
+function howMany() {
+    if (window.innerWidth <= 500) {
+        return 1;
+    }
+    if (window.innerWidth <= 750) {
+        return 2;
+    }
+    if (window.innerWidth <= 1000) {
+        return 3;
+    }
+    if (window.innerWidth > 1000) {
+        return 4;
+    }
+}
+
+function Order() {
+    const cards = start();
+    const all = cards.length;
+    const amount = howMany();
+
+    for (let i = 0; i < all; i++) {
+        let orderI = (i + move) % all;
+        if (orderI < 0) {
+            orderI = orderI + all;
+        }
+        cards[i].style.order = orderI;
+        if (orderI < amount) {
+            cards[i].style.display = "";
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+}
+
+function moveToNext() {
+    move = move - 1;
+    Order();
+}
+
+function moveToPrev() {
+    move = move + 1;
+    Order();
+}
+
+Order();
+
+window.addEventListener("resize", function () {
+    Order();
+});
+
+prev.addEventListener("click", function (e) {
+    e.preventDefault();
+    moveToPrev();
+});
+
+next.addEventListener("click", function (e) {
+    e.preventDefault();
+    moveToNext();
+});

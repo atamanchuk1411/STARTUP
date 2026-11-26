@@ -392,6 +392,8 @@ h1
             width: 100%
             display: flex
             justify-content: space-between
+            overflow: hidden
+            transition: .5s
             div
                 width: calc((90%) / 4)
                 position: relative
@@ -458,14 +460,25 @@ h1
                     font-size: 16rem
                     line-height: 1.8em
                     font-family: "Roboto Slab"
+                +media-max(1000)
+                    width: calc((90%) / 3)
+                    gap: 7rem
+                +media-max(750)
+                    width: calc((90%) / 2)
+                    gap: 7rem
+                +media-max(500)
+                    width: 100%
             .greyBox
                 position: absolute
                 left: 0
                 top: 40%
+                order: 10
+                z-index: 2
                 opacity: 0.200
                 width: 35rem
                 height: 38rem
                 background-color: #555555
+                transition: .5s
                 span
                     position: absolute
                     top: 35%
@@ -475,14 +488,20 @@ h1
                     border-left: 1px solid #fff
                     border-bottom: 1px solid #fff
                     transform: rotate(45deg)
+                &:hover
+                    opacity: 1
+                    background-color: #c0301c
             .greyBox2 
                 position: absolute
                 right: 0
                 top: 40%
+                order: 10
+                z-index: 2
                 opacity: 0.200
                 width: 35rem
                 height: 38rem
                 background-color: #555555
+                transition: .5s
                 span
                     position: absolute
                     top: 35%
@@ -492,6 +511,9 @@ h1
                     border-right: 1px solid #fff
                     border-bottom: 1px solid #fff
                     transform: rotate(-45deg)
+                &:hover
+                    opacity: 1
+                    background-color: #c0301c
 
 .works
     padding: 99rem 0

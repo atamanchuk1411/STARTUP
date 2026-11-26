@@ -10,12 +10,12 @@ html(lang="uk")
         include components/mixins 
         div#black.black
         header.parallax
-            .navigation.wrapper.flex_between.header(id = "home")
+            .navigation.wrapper.flex_between.header
                 a.logo(href="index.html") Startup
                 .block
                     ul.menu.flex_between
                         li 
-                            a(href="#home") Home 
+                            a(href="#back") Home 
                         li 
                             a(href="#services") Services
                         li 
@@ -35,7 +35,7 @@ html(lang="uk")
                         span.line_b
                         span.line_b
                     img(src="assets/images/basket.png", alt="Кошик")
-            .main_container.wrapper
+            .main_container.wrapper(id = "back")
                 h1 WELCOME TO STARTUP
                 p.favorite Your Favourite Creative Agency Template
                 a.border_w(href="#") GET STARTED
@@ -72,9 +72,9 @@ html(lang="uk")
                         +4men(men.man2, "man2")
                         +4men(men.man3, "man3")
                         +4men(men.man4, "man4")
-                        .greyBox 
+                        a.greyBox 
                             span
-                        .greyBox2 
+                        a.greyBox2 
                             span
             .works.wrapper.container(id = "works")
                 h2 LATEST WORKS
