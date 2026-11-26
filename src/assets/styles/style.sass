@@ -62,6 +62,7 @@
     padding: 0
 
 html
+    scroll-behavior: smooth
     font-size: .8px
     +media(768)
         html
@@ -78,7 +79,8 @@ body
 
 header
     color: #fff
-    background: linear-gradient(rgba(0, 0, 0, 0.5)), url(../images/header.png)no-repeat center/cover
+    background: linear-gradient(rgba(0, 0, 0, 0.5)), url(../images/header.png)no-repeat center/120%
+    transition: .5s
     a
         color: #fff
 
@@ -131,6 +133,10 @@ h1
     display: flex
     justify-content: center
 
+.container 
+    opacity: 0
+    transition: 2s
+
 .des
     text-align: center
 
@@ -145,13 +151,43 @@ h1
     backdrop-filter: blur(4px)
     z-index: 1
 
-.navigation
-    padding-top: 40rem
+.header
+    position: absolute
+    top: 40rem
+    left: 5%
+    width: 100%
+    z-index: 1
+    background-color: transparent
+    +media(1200)
+        left: 8%
+    +media(1920)
+        left: 12.5%
+
+.scrolled
+    position: fixed
+    top: 0
+    left: 0
+    width: 100%
+    z-index: 1
+    background-color: #c0301c
 
 .logo
     font-size: 24rem
     line-height: 1.5em
     font-weight: bold
+
+.block
+    display: flex
+    flex-direction: row
+    gap: 40px
+    img
+        display: flex
+        align-items: center
+        transition: .5s
+        &:hover
+            filter: drop-shadow(0 0 5rem #fff)
+    +media-max(800)
+        gap: 20px
 
 .menu
     gap: 30rem
@@ -177,8 +213,10 @@ h1
             font-size: 40rem
 
 .open
+    padding-top: 5rem
     display: flex
     flex-direction: column
+    align-items: center
     gap: 7rem
     +media(800)
         display: none
@@ -197,13 +235,33 @@ h1
     background-color: #fff
 
 .main_container
-    padding: 260rem 0 260rem
+    padding: 340rem 0 260rem
     display: flex
     flex-direction: column
     align-items: center
     p 
         font-size: 20rem
         line-height: 1.5em
+
+.autorisation
+    display: none
+    position: fixed
+    left: 50%
+    top: 50%
+    transform: translate(-50%, -50%)
+    width: 350rem
+    height: 300rem
+    background-color: #c0301c
+    z-index: 2
+    +media(550)
+        width: 500rem
+        height: 300rem
+    +media(950)
+        width: 700rem
+        height: 400rem
+    +media(2000)
+        width: 900rem
+        height: 600rem
 
 .favorite
     padding-bottom: 45rem
@@ -262,6 +320,28 @@ h1
             display: flex
             flex-direction: column
             align-items: center
+            .box
+                position: relative
+                width: 90px
+                height: 90px
+                .a1
+                    fill:#fff
+                    transition: .2s
+                .red
+                    position: absolute
+                    top: 50%
+                    left: 50%
+                    transform: translate(-50%, -50%)
+                .a2
+                    fill: #c0301c
+                    stroke: #c0301c
+                    transition: .2s
+                &:hover
+                    .a1
+                        fill: #c0301c
+                    .a2
+                        fill: #fff
+                        stroke: #fff
             h3
                 padding: 25rem 0 20rem
                 font-size: 18rem
@@ -308,6 +388,7 @@ h1
                 line-height: 1.7em
                 font-family: "Roboto Slab"
         .men
+            position: relative
             width: 100%
             display: flex
             justify-content: space-between
@@ -345,7 +426,7 @@ h1
                         background-color: #c0301c
                 .twitter
                     display: none
-                    padding: 5rem 6rem
+                    padding: 5.7rem 6rem
                     bottom: 100rem
                     left: 44%
                     transform: translate(-44%)
@@ -363,7 +444,7 @@ h1
                         background-color: #c0301c
                 .in
                     display: none
-                    padding: 5rem 7rem
+                    padding: 5.2rem 7rem
                     bottom: 100rem
                     left: 68%
                     transform: translate(-68%)
@@ -377,6 +458,40 @@ h1
                     font-size: 16rem
                     line-height: 1.8em
                     font-family: "Roboto Slab"
+            .greyBox
+                position: absolute
+                left: 0
+                top: 40%
+                opacity: 0.200
+                width: 35rem
+                height: 38rem
+                background-color: #555555
+                span
+                    position: absolute
+                    top: 35%
+                    left: 15rem
+                    width: 10rem
+                    height: 10rem
+                    border-left: 1px solid #fff
+                    border-bottom: 1px solid #fff
+                    transform: rotate(45deg)
+            .greyBox2 
+                position: absolute
+                right: 0
+                top: 40%
+                opacity: 0.200
+                width: 35rem
+                height: 38rem
+                background-color: #555555
+                span
+                    position: absolute
+                    top: 35%
+                    right: 15rem
+                    width: 10rem
+                    height: 10rem
+                    border-right: 1px solid #fff
+                    border-bottom: 1px solid #fff
+                    transform: rotate(-45deg)
 
 .works
     padding: 99rem 0
@@ -440,7 +555,7 @@ h1
                 top: 37%
                 left: 50%
                 transform: translate(-50%, -50%)
-                font-size: 18rem
+                font-size: 20rem
                 line-height: 1.3em
                 font-weight: 500
                 color: #fff
@@ -450,7 +565,7 @@ h1
                 left: 50%
                 transform: translate(-50%, -50%)
                 display: none
-                font-size: 12rem
+                font-size: 16rem
                 line-height: 2em
                 color: #fff
                 font-family: "Roboto Slab"
@@ -493,9 +608,10 @@ h1
     display: flex
     flex-direction: column
     align-items: center
-    background: linear-gradient(rgba(192, 48, 28, 0.5)), url(../images/armCoffee.png)no-repeat center/cover
+    background: linear-gradient(rgba(192, 48, 28, 0.5)), url(../images/armCoffee.png)no-repeat center/120%
     color: #ffffff
     font-family: "Roboto Slab"
+    transition: .5s
     h2
         padding-bottom: 50rem
         font-size: 30rem
@@ -507,6 +623,7 @@ h1
         font-size: 18rem
         line-height: 2.4em
         font-weight: 400
+        color: #fff
         border: 2rem solid #fff
         border-radius: 2rem
         transition: .5s
@@ -537,7 +654,7 @@ h1
     display: flex
     flex-direction: row
     gap: 40rem
-    +media-max(900)
+    +media-max(930)
         flex-direction: column
         picture
             display: block
@@ -682,11 +799,15 @@ h1
                     padding-bottom: 15rem
                     font-size: 20rem
                     font-weight: 500
-                p
+                a
+                    color: #555555
                     font-size: 16rem
                     line-height: 1.7em
                     font-weight: 400
                     font-family: "Roboto Slab"
+                    transition: .5s
+                    &:hover
+                        color: #c0301c
         .inputs
             padding-bottom: 20rem
             display: grid

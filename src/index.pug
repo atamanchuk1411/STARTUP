@@ -4,48 +4,62 @@ html(lang="uk")
         meta(charset="UTF-8")
         meta(name="viewport" content="width=device-width, user-scalable=yes, initial-scale=0.1, maximum-scale=2.0, minimum-scale=1.0")
         link(rel="stylesheet" href="assets/styles/style.sass")
+        link(rel="icon" type="image/svg" href="assets/images/startup.svg")
         title STARTUP | Creative Agency Template
     body 
         include components/mixins 
         div#black.black
-        header 
-            .navigation.wrapper.flex_between
+        header.parallax
+            .navigation.wrapper.flex_between.header(id = "home")
                 a.logo(href="index.html") Startup
-                ul.menu.flex_between
-                    li 
-                        a(href="index.html") Home 
-                    li 
-                        a(href="#") Services
-                    li 
-                        a(href="#") About
-                    li 
-                        a(href="#") Works 
-                    li 
-                        a(href="#") Blog 
-                    li 
-                        a(href="#") Clients 
-                    li 
-                        a(href="#") Contacts 
-                    a.cancel_popup(href="")
-                        img(src="assets/images/remove.svg")
-                .open
-                    span.line_b
-                    span.line_b
-                    span.line_b
+                .block
+                    ul.menu.flex_between
+                        li 
+                            a(href="#home") Home 
+                        li 
+                            a(href="#services") Services
+                        li 
+                            a(href="#about") About
+                        li 
+                            a(href="#works") Works 
+                        li 
+                            a(href="#blog") Blog 
+                        li 
+                            a(href="#clients") Clients 
+                        li 
+                            a(href="#contacts") Contacts 
+                        a.cancel_popup(href="")
+                            img(src="assets/images/remove.svg")
+                    .open
+                        span.line_b
+                        span.line_b
+                        span.line_b
+                    img(src="assets/images/basket.png", alt="Кошик")
             .main_container.wrapper
                 h1 WELCOME TO STARTUP
                 p.favorite Your Favourite Creative Agency Template
                 a.border_w(href="#") GET STARTED
-        main 
-            .services.wrapper 
+                .autorisation 
+                    .code
+                        .number1 
+                        .number2 
+                        .number3 
+                        .number4 
+                    .numbers
+                        .num7 
+                        .num9 
+                        .num2 
+                        .num5
+        main
+            .services.wrapper.container(id = "services") 
                 h2 SERVICES
                 span.grey_line
                 p.des We offer ipsum dolor sit amet, consetetur sadipscing elitr amet
                 .col_3
                     +info(services.typography)
-                    +info(services.code, "code")
-                    +info(services.support, "support")
-            .aboutUs 
+                    +info(services.code, "code", "changeTexts", "this")
+                    +info(services.support, "support", "not", "site")
+            .aboutUs.container(id = "about")
                 .wrapper
                     h2 ABOUT US
                     span.grey_line
@@ -58,7 +72,11 @@ html(lang="uk")
                         +4men(men.man2, "man2")
                         +4men(men.man3, "man3")
                         +4men(men.man4, "man4")
-            .works.wrapper
+                        .greyBox 
+                            span
+                        .greyBox2 
+                            span
+            .works.wrapper.container(id = "works")
                 h2 LATEST WORKS
                 span.grey_line
                 ul 
@@ -82,13 +100,13 @@ html(lang="uk")
                     +project(projects.workspace)
                     +project(projects.dreamCreate)
                     +project(projects.entertainment)
-            .offer 
+            .offer.parallax.container
                 h2 
                     | Do you like OUR WORK so far?
                     br
                     | Let's talk about YOUR PROJECT!
-                a GET IN TOUCH
-            .posts 
+                a(href="#contacts") GET IN TOUCH
+            .posts.container(id = "blog")
                 .wrapper
                     h2 RECENT BLOG POSTS 
                     span.grey_line
@@ -96,7 +114,7 @@ html(lang="uk")
                     .cards
                         +post(cards.ideas)
                         +post(cards.design, "blog2")
-            .fonts
+            .fonts.container(id = "clients")
                 .pictures.wrapper
                     img(class="img1" src="assets/images/deorham.svg", alt="")
                     img(class="img2" src="assets/images/ratings.svg", alt="")
@@ -106,7 +124,7 @@ html(lang="uk")
                 p.it.wrapper Hvaing placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.
                 p.it.wrapper Temporibus autem quibusdam et aut officiis debitis aut rerum”
                 p.author.wrapper John Doe, Google Inc.
-            .connect.wrapper 
+            .connect.wrapper.container(id = "contacts")
                 .a-items
                     h2 GET IN TOUCH
                     span.grey_line
@@ -129,7 +147,7 @@ html(lang="uk")
                             p 
                                 span.star.red *  
                                 | We’ll contact you as as possible. We don’t reply on Monday.
-        footer 
+        footer.container
             .images 
                 a  
                     svg.svg1(xmlns="http://www.w3.org/2000/svg" version="1.2" viewBox="0 0 35 35" width="35" height="35")
