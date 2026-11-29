@@ -14,7 +14,6 @@ open_popup.addEventListener("click", function(e){
     black.classList.add('di-block')
     popup.classList.add('di-block')
     cancel_popup.classList.add('di-block')
-    console.log("+")
 })
 
 function closeBurger(e) {
@@ -66,8 +65,8 @@ scrollHeader();
 
 parallax.forEach(picture => {
     picture.addEventListener("mousemove", (e) => {
-        const x = (e.clientX / picture.offsetWidth - 0.5) * 20;
-        const y = (e.clientY / picture.offsetHeight - 0.5) * 20;
+        const x = (e.clientX / picture.offsetWidth - 0.5) * 15;
+        const y = (e.clientY / picture.offsetHeight - 0.5) * 15;
         picture.style.backgroundPosition = `${50 + x}% ${50 + y}%`;
 
     });
@@ -178,3 +177,260 @@ next.addEventListener("click", function (e) {
     e.preventDefault();
     moveToNext();
 });
+
+const categories = [
+    ['Branding'],
+    ['Branding'],
+    ['Branding'],
+    ['Design'],
+    ['Design'],
+    ['Development'],
+    ['Development'],
+    ['Strategy'],
+    ['Strategy']
+];
+
+const buttons = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll('.examples > div');
+const pictures = document.querySelectorAll('.examples .picture');
+let active = localStorage.getItem('works') || 'All';
+
+function projects(selectedCategory) {
+    active = selectedCategory
+    buttons.forEach(function(link) {
+        const text = link.textContent;
+        if (text === selectedCategory) {
+            link.style.color = '#c0301c';
+        } else {
+            link.style.color = '#555';
+        }
+    });
+    cards.forEach(function(card, index) {
+        const cardCategories = categories[index];
+        if (selectedCategory === 'All' || cardCategories.includes(selectedCategory)) {
+            card.style.display = '';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    
+    pictures.forEach(function(pic) {
+        if (selectedCategory !== 'All' && selectedCategory !== 'Branding' && window.innerWidth > 1000) {
+            pic.style.width = 'calc((100% - 30rem) / 2)';
+        } else if (selectedCategory !== 'All' && selectedCategory !== 'Branding' && window.innerWidth > 700) {
+            pic.style.width = '100%';
+        } else {
+            pic.style.width = '';
+        }
+    });
+
+    localStorage.setItem('works', selectedCategory);
+};
+
+buttons.forEach(function(link) {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const chosen = link.textContent;
+        projects(chosen);
+    });
+});
+
+projects(active);
+window.addEventListener('resize', function() {
+    projects(active);
+});
+
+const box = document.querySelector(".fonts .viewport");
+const line = document.querySelector(".fonts .pictures");
+const pics = document.querySelectorAll(".fonts .pictures img");
+
+for (let i = 0; i < pics.length; i++) {
+    line.appendChild(pics[i].cloneNode(true));
+}
+
+let wide = 0;
+let moveSlider = 0;
+
+function show() {
+    if (window.innerWidth <= 400) {
+        return 1;
+    }
+    if (window.innerWidth <= 500) {
+        return 2;
+    }
+    if (window.innerWidth <= 750) {
+        return 3;
+    }
+    if (window.innerWidth <= 1000) {
+        return 4;
+    }
+    return 5;
+}
+function size() {
+    const count = show();
+    const one = (box.clientWidth - 40 * (count - 1)) / count;
+    const all = document.querySelectorAll(".fonts .pictures img");
+    for (let i = 0; i < all.length; i++) {
+        all[i].style.width = one + "px";
+    }
+    wide = (one + 40) * pics.length;
+    moveSlider = -wide;
+}
+function go() {
+    moveSlider = moveSlider + 1;
+    if (moveSlider >= 0) {
+        moveSlider = -wide;
+    }
+    line.style.transform = "translateX(" + moveSlider + "px)";
+    requestAnimationFrame(go);
+}
+
+size();
+go();
+
+window.addEventListener("resize", function () {
+    size();
+});
+
+const slides = document.querySelectorAll(".comments div");
+const dots = document.querySelectorAll(".dots a");
+
+let current = 0;
+let timer;
+
+function number(index) {
+    current = index;
+    slides.forEach(function (slide, i) {
+        if (i === index) {
+            slide.style.opacity = "1";
+            slide.style.visibility = "visible";
+        } else {
+            slide.style.opacity = "0";
+            slide.style.visibility = "hidden";
+        }
+    });
+    dots.forEach(function (dot, i) {
+        if (i === index) {
+            dot.style.backgroundColor = "#c0301c";
+        } else {
+            dot.style.backgroundColor = "#ddd";
+        }
+    });
+}
+
+function run() {
+    clearInterval(timer);
+    timer = setInterval(function () {
+        let next = current + 1;
+        if (next >= slides.length) {
+            next = 0;
+        }
+        number(next);
+    }, 4000);
+}
+
+dots.forEach(function (dot, index) {
+    dot.addEventListener("click", function (e) {
+        e.preventDefault();
+        number(index);
+        run();
+    });
+});
+
+slides.forEach(function (slide) {
+    slide.addEventListener("mouseenter", function () {
+        clearInterval(timer);
+    });
+    slide.addEventListener("mouseleave", function () {
+        run();
+    });
+});
+
+number(0);
+run();
+
+const open_basket = document.querySelector(".open_basket")
+const shopping = document.querySelector(".shopping")
+const cancel_basket = document.querySelector(".cross")
+
+open_basket.addEventListener("click", function(e){
+    e.preventDefault()
+    black.classList.add('di-block')
+    shopping.style.display = "block";
+})
+
+function closeBasket(e) {
+    e.preventDefault()
+    black.classList.remove('di-block')
+    shopping.style.display = "none";
+}
+
+cancel_basket.addEventListener("click", closeBasket)
+black.addEventListener("click", closeBasket)
+
+const addButton = document.querySelectorAll(".view");
+const totalCost = document.querySelector(".cost");
+const cardItems = document.querySelectorAll(".purchases .item");
+
+function getPrice(cardItem) {
+    return Number(cardItem.querySelector(".cost1").textContent.split("$")[1])
+}
+
+function updateTotal() {
+    let total = 0
+    cardItems.forEach((item) => {
+        const count = Number(item.querySelector(".num").textContent)
+        if (count > 0) {
+            item.style.display = "flex"
+            total += count * getPrice(item)
+        } else {
+            item.style.display = "none"
+        }
+    })
+    totalCost.textContent = `Загальна сума: $${total}`
+}
+
+addButton.forEach((btn) => {
+    btn.addEventListener("click", function (e) {
+        e.preventDefault()
+        let targetItem = null;
+        const captionText = this.closest(".picture").querySelector(".caption").textContent.trim()
+        for (let i = 0; i < cardItems.length; i++) {
+            if (cardItems[i].querySelector("p").textContent.includes(captionText)) {
+                targetItem = cardItems[i]
+                break
+            }
+        }
+        const num = targetItem.querySelector(".num")
+        const currentCount = Number(num.textContent)
+        if (currentCount > 0) {
+            num.textContent = currentCount + 1
+        } else {
+            num.textContent = 1
+        }
+        updateTotal()
+    })
+})
+
+cardItems.forEach((item) => {
+    const num = item.querySelector(".num")
+
+    item.querySelector(".plus").addEventListener("click", function (e) {
+        e.preventDefault()
+        num.textContent = Number(num.textContent) + 1
+        updateTotal()
+    })
+
+    item.querySelector(".minus").addEventListener("click", function (e) {
+        e.preventDefault()
+        if ((Number(num.textContent) - 1) <= 0) {
+            num.textContent = 0
+            item.style.display = "none";
+        } else {
+            num.textContent = Number(num.textContent) - 1;
+        }
+        updateTotal()
+    })
+})
+updateTotal()

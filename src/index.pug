@@ -34,7 +34,81 @@ html(lang="uk")
                         span.line_b
                         span.line_b
                         span.line_b
-                    img(src="assets/images/basket.png", alt="Кошик")
+                    a.open_basket(href="#")
+                        img(src="assets/images/basket.png", alt="Кошик")
+            .shopping 
+                .wrapper1
+                    h2 Корзина
+                    hr
+                    .purchases 
+                        .first.item
+                            img(src="assets/images/hairDresser.png")
+                            p.cost1 Hair Dresser - $10
+                            .howMany
+                                a.minus -
+                                p.num 0
+                                a.plus +
+                        .second.item
+                            img(src="assets/images/pigeon.png")
+                            p.cost1 Pigeon - $20
+                            .howMany
+                                a.minus -
+                                p.num 0
+                                a.plus +
+                        .third.item
+                            img(src="assets/images/digitalLife.png")
+                            p.cost1 Digital Life - $30
+                            .howMany
+                                a.minus -
+                                p.num 0
+                                a.plus +
+                        .fourth.item
+                            img(src="assets/images/photography.png")
+                            p.cost1 Photography - $40
+                            .howMany
+                                a.minus -
+                                p.num 0
+                                a.plus +
+                        .fifth.item
+                            img(src="assets/images/cycling.png")
+                            p.cost1 Cycling - $50
+                            .howMany
+                                a.minus -
+                                p.num 0
+                                a.plus +
+                        .sixth.item
+                            img(src="assets/images/creativity.png")
+                            p.cost1 Creativity - $60
+                            .howMany
+                                a.minus -
+                                p.num 0
+                                a.plus +
+                        .seventh.item
+                            img(src="assets/images/workspace.png")
+                            p.cost1 Workspace - $70
+                            .howMany
+                                a.minus -
+                                p.num 0
+                                a.plus +
+                        .eighth.item
+                            img(src="assets/images/dreamCreate.png")
+                            p.cost1 Dream Create - $80
+                            .howMany
+                                a.minus -
+                                p.num 0
+                                a.plus +
+                        .ninth.item
+                            img(src="assets/images/entertainment.png")
+                            p.cost1 Entertainment - $90
+                            .howMany
+                                a.minus -
+                                p.num 0
+                                a.plus +
+                    hr 
+                    p.cost Загальна сума: $0
+                    a.cross(href="#")
+                        img(src="assets/images/closset.svg")
+                    button Замовити 
             .main_container.wrapper(id = "back")
                 h1 WELCOME TO STARTUP
                 p.favorite Your Favourite Creative Agency Template
@@ -81,15 +155,15 @@ html(lang="uk")
                 span.grey_line
                 ul 
                     li 
-                        a All
+                        a.filter All
                     li 
-                        a Branding
+                        a.filter Branding
                     li 
-                        a Design
+                        a.filter Design
                     li 
-                        a Development
+                        a.filter Development
                     li 
-                        a Strategy
+                        a.filter Strategy
                 .examples
                     +project(projects.hairDresser)
                     +project(projects.pigeon)
@@ -115,15 +189,30 @@ html(lang="uk")
                         +post(cards.ideas)
                         +post(cards.design, "blog2")
             .fonts.container(id = "clients")
-                .pictures.wrapper
-                    img(class="img1" src="assets/images/deorham.svg", alt="")
-                    img(class="img2" src="assets/images/ratings.svg", alt="")
-                    img(class="img3" src="assets/images/malik.svg", alt="")
-                    img(class="img4" src="assets/images/bcause.svg", alt="")
-                    img(class="img5" src="assets/images/wompify.svg", alt="")
-                p.it.wrapper Hvaing placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.
-                p.it.wrapper Temporibus autem quibusdam et aut officiis debitis aut rerum”
-                p.author.wrapper John Doe, Google Inc.
+                .viewport.wrapper
+                    .pictures
+                        img(class="img1" src="assets/images/deorham.svg", alt="")
+                        img(class="img2" src="assets/images/ratings.svg", alt="")
+                        img(class="img3" src="assets/images/malik.svg", alt="")
+                        img(class="img4" src="assets/images/bcause.svg", alt="")
+                        img(class="img5" src="assets/images/wompify.svg", alt="")
+                .comments
+                    .comment1.wrapper
+                        p.it Hvaing placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.
+                        p.it Temporibus autem quibusdam et aut officiis debitis aut rerum”
+                        p.author John Doe, Google Inc.
+                    .comment2.wrapper
+                        p.it Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                        p.it tempor incididunt ut labore et dolore magna aliqua”
+                        p.author Jane Smith, Creative Studio
+                    .comment3.wrapper
+                        p.it Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse
+                        p.it quam nihil molestiae consequatur, vel illum qui dolorem”
+                        p.author Alex Brown, Design Lab
+                .dots 
+                    a(href="#").one
+                    a(href="#").two
+                    a(href="#").three
             .connect.wrapper.container(id = "contacts")
                 .a-items
                     h2 GET IN TOUCH

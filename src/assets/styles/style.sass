@@ -65,24 +65,27 @@ html
     scroll-behavior: smooth
     font-size: .8px
     +media(768)
-        html
-            font-size: 0.93px
+        font-size: 0.93px
     +media(1440)
-        html
-            font-size: 1px
+        font-size: 1px
     +media(2200)
-        html
-            font-size: 1.5px
+        font-size: 1.5px
 
 body
     font-family: Montserrat
 
 header
     color: #fff
-    background: linear-gradient(rgba(0, 0, 0, 0.5)), url(../images/header.png)no-repeat center/120%
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../images/header.png)
+    background-repeat: no-repeat
+    background-position: center
+    background-size: 125% auto
+    overflow: hidden
     transition: .5s
     a
         color: #fff
+    +media-max(1220)
+        background-size: cover
 
 footer 
     display: flex
@@ -233,6 +236,101 @@ h1
     width: 40rem
     height: 4rem
     background-color: #fff
+
+.shopping
+    display: none
+    position: fixed
+    top: 50%
+    left: 50%
+    transform: translate(-50%, -50%)
+    padding: 30rem 30rem
+    width: 60%
+    color: #555
+    background-color: #fff
+    border-radius: 10px
+    z-index: 10
+    .wrapper1
+        width: 100%
+        position: relative
+        h2
+            padding-bottom: 20rem
+            font-size: 24rem
+            font-weight: bold
+        hr
+            background-color: #ddd
+        .purchases
+            display: flex
+            flex-direction: column
+            gap: 15rem
+            padding: 30rem 0 
+            min-height: 150rem
+            max-height: 350rem
+            overflow-y: auto
+            .item
+                display: none
+                flex-direction: row
+                justify-content: space-between
+                align-items: center
+                img
+                    width: 20%
+                p
+                    text-align: center
+                    padding: 5rem
+                    color: #555
+                    font-size: 20rem
+                    font-weight: bold
+                .howMany
+                    display: flex
+                    flex-direction: row
+                    justify-content: space-between
+                    align-items: center
+                    .num
+                        padding: 0 10rem
+                    .minus
+                        font-size: 24rem
+                        color: #555
+                        padding-bottom: 3rem
+                        font-weight: bold
+                    .plus
+                        font-size: 24rem
+                        color: #555
+                        font-weight: bold
+        .cost
+            padding-top: 20rem
+            font-size: 18rem
+            font-weight: bold
+            +media-max(450)
+                display: flex
+                justify-content: center
+        button
+            padding: 8rem 5px
+            position: absolute
+            bottom: -10px
+            right: 0
+            font-size: 16rem
+            color: #555
+            background-color: transparent
+            border: 1px solid #555
+            border-radius: 4px
+            &:hover
+                border: 1px solid #c0301c
+            +media(1500)
+                font-size: 18rem
+            +media-max(450)
+                left: 0
+                width: 100%
+        .cross
+            position: absolute
+            top: 0
+            right: 0
+            img
+                width: 20px
+                height: 20px
+                +media(1700)
+                    width: 40px
+                    height: 40px
+        +media-max(450)
+            padding-bottom: 50rem
 
 .main_container
     padding: 340rem 0 260rem
@@ -542,6 +640,7 @@ h1
         +media-max(350)
             gap: 15px
     .examples
+        width: 100%
         padding-top: 40rem
         display: flex
         flex-wrap: wrap
@@ -630,7 +729,11 @@ h1
     display: flex
     flex-direction: column
     align-items: center
-    background: linear-gradient(rgba(192, 48, 28, 0.5)), url(../images/armCoffee.png)no-repeat center/120%
+    background-image: linear-gradient(rgba(192, 48, 28, 0.5), rgba(192, 48, 28, 0.5)), url(../images/armCoffee.png)
+    background-repeat: no-repeat
+    background-position: center
+    background-size: 125% auto
+    overflow: hidden
     color: #ffffff
     font-family: "Roboto Slab"
     transition: .5s
@@ -651,6 +754,8 @@ h1
         transition: .5s
         &:hover
             filter: drop-shadow(0 0 5rem #fff)
+    +media-max(1220)
+        background-size: cover
 
 .posts
     .wrapper
@@ -750,13 +855,31 @@ h1
 .fonts
     padding: 100rem 0
     background-color: #f8f8f8
-    .pictures
-        display: flex
-        justify-content: space-between
-        align-items: center
+    .viewport
+        width: 100%
+        overflow: hidden
         padding-bottom: 70rem
-        img
-            width: calc((70%) / 5)
+        .pictures
+            display: flex
+            justify-content: space-between
+            align-items: center
+            gap: 40px
+            img
+                display: block
+                height: auto
+                flex-shrink: 0
+    .comments
+        position: relative
+        width: 100%
+        min-height: 150px
+        div
+            position: absolute
+            top: 50%
+            left: 50%
+            transform: translate(-50%, -50%)
+            opacity: 0
+            visibility: hidden
+            transition: .5s
     p
         display: flex
         justify-content: center
@@ -771,6 +894,16 @@ h1
         font-style: italic
     .author 
         padding-top: 30rem
+    .dots
+        padding-top: 50rem
+        display: flex
+        justify-content: center
+        gap: 7px
+        a
+            width: 13px
+            height: 13px
+            border-radius: 50%
+            background-color: #ddd
 
 .connect
     display: flex
