@@ -12,6 +12,7 @@ const changeTexts = document.querySelector(".changeTexts")
 open_popup.addEventListener("click", function(e){
     e.preventDefault()
     black.classList.add('di-block')
+    black.style.zIndex = "1"
     popup.classList.add('di-block')
     cancel_popup.classList.add('di-block')
 })
@@ -19,6 +20,7 @@ open_popup.addEventListener("click", function(e){
 function closeBurger(e) {
     e.preventDefault()
     black.classList.remove('di-block')
+    black.style.zIndex = "3"
     popup.classList.remove('di-block')
     cancel_popup.classList.remove('di-block')
 }
@@ -179,20 +181,19 @@ next.addEventListener("click", function (e) {
 });
 
 const categories = [
-    ['Branding'],
-    ['Branding'],
-    ['Branding'],
-    ['Design'],
-    ['Design'],
-    ['Development'],
-    ['Development'],
-    ['Strategy'],
-    ['Strategy']
+    ['Branding', 'Design'],
+    ['Branding', 'Development'],
+    ['Branding', 'Strategy'],
+    ['Design', 'Strategy'],
+    ['Design', 'Development'],
+    ['Development', 'Strategy'],
+    ['Development', 'Branding'],
+    ['Strategy', 'Development'],
+    ['Strategy', 'Branding', 'Design']
 ];
 
 const buttons = document.querySelectorAll(".filter");
 const cards = document.querySelectorAll('.examples > div');
-const pictures = document.querySelectorAll('.examples .picture');
 let active = localStorage.getItem('works') || 'All';
 
 function projects(selectedCategory) {
@@ -211,17 +212,6 @@ function projects(selectedCategory) {
             card.style.display = '';
         } else {
             card.style.display = 'none';
-        }
-    });
-
-    
-    pictures.forEach(function(pic) {
-        if (selectedCategory !== 'All' && selectedCategory !== 'Branding' && window.innerWidth > 1000) {
-            pic.style.width = 'calc((100% - 30rem) / 2)';
-        } else if (selectedCategory !== 'All' && selectedCategory !== 'Branding' && window.innerWidth > 700) {
-            pic.style.width = '100%';
-        } else {
-            pic.style.width = '';
         }
     });
 
@@ -434,3 +424,94 @@ cardItems.forEach((item) => {
     })
 })
 updateTotal()
+
+const getStarted = document.querySelector(".getStarted")
+const autorization = document.querySelector(".autorisation")
+const boxes = document.querySelectorAll(".codeBox")
+const numbers = document.querySelectorAll(".numberBox")
+const buttonAu = document.querySelector(".buttonAu")
+const toChange = document.querySelector(".toChange")
+const past = document.querySelector(".numbers")
+const cancel_autorization = document.querySelector(".cancel_autorization")
+
+getStarted.addEventListener("click", function(e) {
+    e.preventDefault()
+    black.classList.add('di-block')
+    autorization.style.display = "flex"
+})
+
+numbers.forEach(num => {
+    num.addEventListener("dragstart", function() {
+        setTimeout(() => {
+            this.classList.add("hide")
+        }, 0)
+    })
+    
+    num.addEventListener("dragend", function() {
+        this.classList.remove("hide")
+        this.classList.add("pos")
+    })
+})
+
+boxes.forEach(box => {
+    box.addEventListener("dragover", function(e) {
+        e.preventDefault()
+    })
+    box.addEventListener("dragenter", function(e) {
+        e.preventDefault()
+    })
+    box.addEventListener("drop", function(e) {
+        e.preventDefault();
+        const numb = document.querySelector(".hide");
+        const exist = this.querySelector(".numberBox");
+        if (exist && exist !== numb) {
+            exist.classList.remove("pos");
+            past.appendChild(exist)
+        }
+        this.appendChild(numb);
+    })
+})
+
+buttonAu.addEventListener("click", function (e) {
+    e.preventDefault();
+    let verification = true;
+    boxes.forEach(box => {
+        const inside = box.querySelector(".numberBox");
+        if (!inside) {
+            verification = false;
+            return;
+        }
+        if (box.classList.contains("cod1") && !inside.classList.contains("num2")) {
+            verification = false;
+        }
+        if (box.classList.contains("cod2") && !inside.classList.contains("num9")) {
+            verification = false;
+        }
+        if (box.classList.contains("cod3") && !inside.classList.contains("num5")) {
+            verification = false;
+        }
+        if (box.classList.contains("cod4") && !inside.classList.contains("num7")) {
+            verification = false;
+        }
+    });
+    if (verification == true) {
+        black.classList.remove('di-block')
+        autorization.style.display = "none";
+        toChange.textContent = "WELCOME ADMINISTRATOR!";
+    } else {
+        boxes.forEach(box => {
+            const exist = box.querySelector(".numberBox");
+            exist.classList.remove("pos");
+            past.appendChild(exist);
+        });
+    }
+});
+
+function closeAu(e) {
+    e.preventDefault()
+    black.classList.remove('di-block')
+    autorization.style.display = "none"
+}
+
+cancel_autorization.addEventListener("click", closeAu)
+black.addEventListener("click", closeAu)

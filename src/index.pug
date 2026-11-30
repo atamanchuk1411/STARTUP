@@ -110,20 +110,27 @@ html(lang="uk")
                         img(src="assets/images/closset.svg")
                     button Замовити 
             .main_container.wrapper(id = "back")
-                h1 WELCOME TO STARTUP
+                h1.toChange WELCOME TO STARTUP
                 p.favorite Your Favourite Creative Agency Template
-                a.border_w(href="#") GET STARTED
+                a.border_w.getStarted(href="#") GET STARTED
                 .autorisation 
                     .code
-                        .number1 
-                        .number2 
-                        .number3 
-                        .number4 
+                        .codeBox.cod1 
+                        .codeBox.cod2
+                        .codeBox.cod3
+                        .codeBox.cod4
+                    button.buttonAu CHECK PASSWORD
                     .numbers
-                        .num7 
-                        .num9 
-                        .num2 
-                        .num5
+                        .numberBox.num7(draggable="true")
+                            p 7
+                        .numberBox.num9(draggable="true")
+                            p 9
+                        .numberBox.num2(draggable="true")
+                            p 2
+                        .numberBox.num5(draggable="true")
+                            p 5
+                    a.cancel_autorization(href="#")
+                            img(src="assets/images/remove.svg")
         main
             .services.wrapper.container(id = "services") 
                 h2 SERVICES
