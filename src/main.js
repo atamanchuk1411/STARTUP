@@ -28,6 +28,69 @@ function closeBurger(e) {
 cancel_popup.addEventListener("click", closeBurger)
 black.addEventListener("click", closeBurger)
 
+const btnCheck = document.querySelector(".check");
+const popupSend = document.querySelector(".popupSend");
+const correct = document.querySelector(".correct");
+
+const nameInput = document.querySelector(".item1");
+const emailInput = document.querySelector(".item2");
+const subjectInput = document.querySelector(".item3");
+const companyInput = document.querySelector(".item4");
+const messageInput = document.querySelector(".item5");
+
+const outName = document.querySelector(".userName");
+const outEmail = document.querySelector(".userEmail");
+const outSubject = document.querySelector(".subject");
+const outCompany = document.querySelector(".companyName");
+const outMessage = document.querySelector(".message");
+
+const emailRegex = /^[A-Za-z][A-Za-z0-9._-]+[A-Za-z0-9]@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+){1,2}$/;
+
+function closeSend(e) {
+    e.preventDefault();
+    popupSend.style.opacity = "0";
+    popupSend.style.pointerEvents = "none";
+    black.classList.remove('di-block');
+}
+
+btnCheck.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (nameInput.value) {
+        outName.textContent = "Name: " + nameInput.value;
+    } else {
+        outName.textContent = "Please enter your name";
+    }
+    if (emailInput.value) {
+        if (emailRegex.test(emailInput.value)) {
+            outEmail.textContent = "Email: " + emailInput.value;
+        } else {
+            alert("Некоректний email")
+            outEmail.textContent = "Please correct your email";
+        }
+    } else {
+        outEmail.textContent = "Please enter your email";
+    }
+    if (subjectInput.value) {
+        outSubject.textContent = "Subject: " + subjectInput.value;
+    } else {
+        outSubject.textContent = "Please enter your subject";
+    }
+    if (companyInput.value) {
+        outCompany.textContent = "Company name: " + companyInput.value;
+    } else {
+        outCompany.textContent = "Please enter company name";
+    }
+    if (messageInput.value) {
+        outMessage.textContent = "Message: " + messageInput.value;
+    }
+    popupSend.style.opacity = "1";
+    popupSend.style.pointerEvents = "auto";
+    black.classList.add('di-block');
+});
+
+correct.addEventListener("click", closeSend);
+black.addEventListener("click", closeSend);
+
 document.querySelectorAll(".read").forEach((read) => {
     let add = false;
     read.addEventListener("click", (e) => {
@@ -47,16 +110,20 @@ document.querySelectorAll(".read").forEach((read) => {
 });
 
 function scrollHeader() {
-  if (window.scrollY > 80) {
+  if (window.scrollY > 50) {
     header.classList.add("scrolled");
     header.classList.remove("header");
-    header.classList.remove("wrapper");
-    header.style.padding = "20rem 5%";
     header.style.boxSizing = "border-box";
+    if (window.innerWidth < 1200) {
+        header.style.padding = "20rem 5%";
+    } else if (window.innerWidth < 1920) {
+        header.style.padding = "20rem 8%";
+    } else {
+        header.style.padding = "20rem 12.5%";
+    }
   } else {
     header.classList.remove("scrolled");
     header.classList.add("header");
-    header.classList.add("wrapper");
     header.style.padding = "0";
     header.style.boxSizing = "";
   }
@@ -107,20 +174,17 @@ window.addEventListener("scroll", () => {
     });
 });
 
-const prev = document.querySelector(".greyBox");
-const next = document.querySelector(".greyBox2");
-let move = 0;
+const prev1 = document.querySelector(".greyBox");
+const next1 = document.querySelector(".greyBox2");
+const menBox = document.querySelector(".men");
+const menLine = document.querySelector(".menWrapper");
+const menCards = Array.from(document.querySelectorAll(".menWrapper > div"));
 
-function start() {
-    const cardList = document.querySelectorAll(".men > div");
-    const cards = [];
-    for (let i = 0; i < cardList.length; i++) {
-        cards.push(cardList[i]);
-    }
-    return cards;
-}
+const menGap = 40;
+let menStep = 0;
+let menRun = false;
 
-function howMany() {
+function menShow() {
     if (window.innerWidth <= 500) {
         return 1;
     }
@@ -130,54 +194,114 @@ function howMany() {
     if (window.innerWidth <= 1000) {
         return 3;
     }
-    if (window.innerWidth > 1000) {
-        return 4;
+    return 4;
+}
+
+function menSize() {
+    const count = menShow();
+    const one = (menBox.clientWidth - menGap * (count - 1)) / count;
+    const all = Array.from(menLine.children);
+
+    for (let i = 0; i < all.length; i++) {
+        all[i].style.width = one + "px";
+        all[i].style.flexShrink = "0";
+    }
+
+    menStep = one + menGap;
+}
+
+function getOrderedCards() {
+    return Array.from(menLine.children).sort(function (a, b) {
+        return Number(a.style.order) - Number(b.style.order);
+    });
+}
+
+function syncOrders(list) {
+    for (let i = 0; i < list.length; i++) {
+        list[i].style.order = i;
     }
 }
 
-function Order() {
-    const cards = start();
-    const all = cards.length;
-    const amount = howMany();
+function moveMenNext() {
+    if (menRun === false) {
+        menRun = true;
 
-    for (let i = 0; i < all; i++) {
-        let orderI = (i + move) % all;
-        if (orderI < 0) {
-            orderI = orderI + all;
-        }
-        cards[i].style.order = orderI;
-        if (orderI < amount) {
-            cards[i].style.display = "";
-        } else {
-            cards[i].style.display = "none";
-        }
+        const ordered = getOrderedCards();
+        const first = ordered[0];
+        const clone = first.cloneNode(true);
+        clone.style.order = ordered.length;
+        menLine.appendChild(clone);
+        menSize();
+
+        menLine.style.transition = "transform .5s";
+        menLine.style.transform = "translateX(" + -menStep + "px)";
+
+        setTimeout(function () {
+            clone.remove();
+
+            const updated = getOrderedCards();
+            const moved = updated.shift();
+            updated.push(moved);
+            syncOrders(updated);
+
+            menLine.style.transition = "none";
+            menLine.style.transform = "translateX(0px)";
+            menLine.offsetWidth;
+
+            menRun = false;
+        }, 500);
     }
 }
 
-function moveToNext() {
-    move = move - 1;
-    Order();
+function moveMenPrev() {
+    if (menRun === false) {
+        menRun = true;
+
+        const ordered = getOrderedCards();
+        const last = ordered[ordered.length - 1];
+        const clone = last.cloneNode(true);
+        clone.style.order = -1;
+        menLine.appendChild(clone);
+        menSize();
+
+        menLine.style.transition = "none";
+        menLine.style.transform = "translateX(" + -menStep + "px)";
+        menLine.offsetWidth;
+
+        menLine.style.transition = "transform .5s";
+        menLine.style.transform = "translateX(0px)";
+
+        setTimeout(function () {
+            clone.remove();
+
+            const updated = getOrderedCards();
+            const moved = updated.pop();
+            updated.unshift(moved);
+            syncOrders(updated);
+
+            menLine.style.transition = "none";
+            menLine.style.transform = "translateX(0px)";
+            menLine.offsetWidth;
+
+            menRun = false;
+        }, 500);
+    }
 }
 
-function moveToPrev() {
-    move = move + 1;
-    Order();
-}
-
-Order();
+menSize();
 
 window.addEventListener("resize", function () {
-    Order();
+    menSize();
 });
 
-prev.addEventListener("click", function (e) {
+prev1.addEventListener("click", function (e) {
     e.preventDefault();
-    moveToPrev();
+    moveMenPrev();
 });
 
-next.addEventListener("click", function (e) {
+next1.addEventListener("click", function (e) {
     e.preventDefault();
-    moveToNext();
+    moveMenNext();
 });
 
 const categories = [
@@ -259,12 +383,12 @@ function show() {
 }
 function size() {
     const count = show();
-    const one = (box.clientWidth - 40 * (count - 1)) / count;
+    const one = (box.clientWidth - 60 * (count - 1)) / count;
     const all = document.querySelectorAll(".fonts .pictures img");
     for (let i = 0; i < all.length; i++) {
         all[i].style.width = one + "px";
     }
-    wide = (one + 40) * pics.length;
+    wide = (one + 60) * pics.length;
     moveSlider = -wide;
 }
 function go() {
@@ -362,6 +486,23 @@ black.addEventListener("click", closeBasket)
 const addButton = document.querySelectorAll(".view");
 const totalCost = document.querySelector(".cost");
 const cardItems = document.querySelectorAll(".purchases .item");
+const noti = document.querySelector(".not")
+
+function saveCart() {
+    const list = []
+    cardItems.forEach((item) => {
+        list.push(Number(item.querySelector(".num").textContent))
+    })
+    localStorage.setItem("cart", JSON.stringify(list))
+}
+
+function loadCart() {
+    const list = JSON.parse(localStorage.getItem("cart"))
+    if (!list) return
+    cardItems.forEach((item, i) => {
+        item.querySelector(".num").textContent = list[i]
+    })
+}
 
 function getPrice(cardItem) {
     return Number(cardItem.querySelector(".cost1").textContent.split("$")[1])
@@ -379,6 +520,7 @@ function updateTotal() {
         }
     })
     totalCost.textContent = `Загальна сума: $${total}`
+    saveCart()
 }
 
 addButton.forEach((btn) => {
@@ -400,6 +542,10 @@ addButton.forEach((btn) => {
             num.textContent = 1
         }
         updateTotal()
+        noti.style.opacity = "1";
+        setTimeout(function() {
+            noti.style.opacity = "0";
+        }, 2000);
     })
 })
 
@@ -414,16 +560,71 @@ cardItems.forEach((item) => {
 
     item.querySelector(".minus").addEventListener("click", function (e) {
         e.preventDefault()
-        if ((Number(num.textContent) - 1) <= 0) {
-            num.textContent = 0
-            item.style.display = "none";
-        } else {
+        if ((Number(num.textContent) - 1) >= 1) {
             num.textContent = Number(num.textContent) - 1;
+            updateTotal()
         }
+    })
+
+    item.querySelector(".delete").addEventListener("click", function (e) {
+        e.preventDefault()
+        num.textContent = 0
+        item.style.display = "none";
         updateTotal()
     })
 })
+
+loadCart()
 updateTotal()
+
+const orderBtn = document.querySelector(".orderBtn");
+
+if (orderBtn) {
+    orderBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        let lines = [];
+        let total = 0;
+
+        for (let i = 0; i < cardItems.length; i = i + 1) {
+            const item = cardItems[i];
+            const count = Number(item.querySelector(".num").textContent);
+
+            if (count > 0) {
+                const text = item.querySelector(".cost1").textContent.trim();
+                const parts = text.split(" - ");
+                const title = parts[0];
+                const price = getPrice(item);
+                const sum = count * price;
+
+                total = total + sum;
+                lines.push(title + " - " + count + " - $" + sum);
+            }
+        }
+
+        if (lines.length > 0) {
+            const data = new FormData();
+            data.append("order", lines.join("\n"));
+            data.append("total", "$" + total);
+
+            fetch("http://localhost/startup/src/order.php", {
+                method: "POST",
+                body: data
+            });
+
+            localStorage.removeItem("cart");
+
+            for (let i = 0; i < cardItems.length; i = i + 1) {
+                const num = cardItems[i].querySelector(".num");
+                if (num) {
+                    num.textContent = 0;
+                }
+            }
+
+            updateTotal();
+        }
+    });
+}
 
 const getStarted = document.querySelector(".getStarted")
 const autorization = document.querySelector(".autorisation")
@@ -515,3 +716,109 @@ function closeAu(e) {
 
 cancel_autorization.addEventListener("click", closeAu)
 black.addEventListener("click", closeAu)
+
+const form = document.querySelector("form.bot");
+const key = "contactFormData";
+
+if (form) {
+    const nameInput = form.querySelector('input[name="userName"]');
+    const emailInput = form.querySelector('input[name="userEmail"]');
+    const subjectInput = form.querySelector('input[name="subject"]');
+    const companyInput = form.querySelector('input[name="companyName"]');
+    const messageInput = form.querySelector('textarea[name="message"]');
+
+    const fields = [
+        nameInput,
+        emailInput,
+        subjectInput,
+        companyInput,
+        messageInput
+    ];
+
+    const saved = localStorage.getItem(key);
+
+    if (saved) {
+        const data = JSON.parse(saved);
+        if (nameInput) {
+            if (data.userName) {
+                nameInput.value = data.userName;
+            } else {
+                nameInput.value = "";
+            }
+        }
+        if (emailInput) {
+            if (data.userEmail) {
+                emailInput.value = data.userEmail;
+            } else {
+                emailInput.value = "";
+            }
+        }
+        if (subjectInput) {
+            if (data.subject) {
+                subjectInput.value = data.subject;
+            } else {
+                subjectInput.value = "";
+            }
+        }
+        if (companyInput) {
+            if (data.companyName) {
+                companyInput.value = data.companyName;
+            } else {
+                companyInput.value = "";
+            }
+        }
+        if (messageInput) {
+            if (data.message) {
+                messageInput.value = data.message;
+            } else {
+                messageInput.value = "";
+            }
+        }
+    }
+    function saveData() {
+        let nameValue = "";
+        let emailValue = "";
+        let subjectValue = "";
+        let companyValue = "";
+        let messageValue = "";
+        if (nameInput) {
+            nameValue = nameInput.value;
+        } else {
+            nameValue = "";
+        }
+        if (emailInput) {
+            emailValue = emailInput.value;
+        } else {
+            emailValue = "";
+        }
+        if (subjectInput) {
+            subjectValue = subjectInput.value;
+        } else {
+            subjectValue = "";
+        }
+        if (companyInput) {
+            companyValue = companyInput.value;
+        } else {
+            companyValue = "";
+        }
+        if (messageInput) {
+            messageValue = messageInput.value;
+        } else {
+            messageValue = "";
+        }
+        const currentData = {
+            userName: nameValue,
+            userEmail: emailValue,
+            subject: subjectValue,
+            companyName: companyValue,
+            message: messageValue
+        };
+        localStorage.setItem(key, JSON.stringify(currentData));
+    }
+    for (let i = 0; i < fields.length; i++) {
+        const field = fields[i];
+        if (field) {
+            field.addEventListener("input", saveData);
+        }
+    }
+}

@@ -10,7 +10,7 @@ html(lang="uk")
         include components/mixins 
         div#black.black
         header.parallax
-            .navigation.wrapper.flex_between.header
+            .navigation.flex_between.header
                 a.logo(href="index.html") Startup
                 .block
                     ul.menu.flex_between
@@ -29,13 +29,20 @@ html(lang="uk")
                         li 
                             a(href="#contacts") Contacts 
                         a.cancel_popup(href="")
-                            img(src="assets/images/remove.svg")
+                            svg(xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="45" height="45" viewBox="0 0 50 50" style="fill:#FFFFFF;")
+                                path(d="M 25 2 C 12.309534 2 2 12.309534 2 25 C 2 37.690466 12.309534 48 25 48 C 37.690466 48 48 37.690466 48 25 C 48 12.309534 37.690466 2 25 2 z M 25 4 C 36.609534 4 46 13.390466 46 25 C 46 36.609534 36.609534 46 25 46 C 13.390466 46 4 36.609534 4 25 C 4 13.390466 13.390466 4 25 4 z M 32.990234 15.986328 A 1.0001 1.0001 0 0 0 32.292969 16.292969 L 25 23.585938 L 17.707031 16.292969 A 1.0001 1.0001 0 0 0 16.990234 15.990234 A 1.0001 1.0001 0 0 0 16.292969 17.707031 L 23.585938 25 L 16.292969 32.292969 A 1.0001 1.0001 0 1 0 17.707031 33.707031 L 25 26.414062 L 32.292969 33.707031 A 1.0001 1.0001 0 1 0 33.707031 32.292969 L 26.414062 25 L 33.707031 17.707031 A 1.0001 1.0001 0 0 0 32.990234 15.986328 z")
                     .open
                         span.line_b
                         span.line_b
                         span.line_b
                     a.open_basket(href="#")
-                        img(src="assets/images/basket.png", alt="Кошик")
+                        svg(viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" xmlns="http://www.w3.org/2000/svg")
+                            g#SVGRepo_bgCarrier(stroke-width="0")
+                            g#SVGRepo_tracerCarrier(stroke-linecap="round" stroke-linejoin="round")
+                            g#SVGRepo_iconCarrier
+                                path(d="M22,8.5H19.535l-3.7-5.555a1,1,0,0,0-1.664,1.11L17.132,8.5H6.868L9.832,4.055a1,1,0,0,0-1.664-1.11L4.465,8.5H2a1,1,0,0,0,0,2H3v8a3,3,0,0,0,3,3H18a3,3,0,0,0,3-3v-8h1a1,1,0,0,0,0-2Zm-3,10a1,1,0,0,1-1,1H6a1,1,0,0,1-1-1v-8H19ZM7,17V13a1,1,0,0,1,2,0v4a1,1,0,0,1-2,0Zm4,0V13a1,1,0,0,1,2,0v4a1,1,0,0,1-2,0Zm4,0V13a1,1,0,0,1,2,0v4a1,1,0,0,1-2,0Z")
+                        .not 
+                            p !
             .shopping 
                 .wrapper1
                     h2 Корзина
@@ -48,6 +55,8 @@ html(lang="uk")
                                 a.minus -
                                 p.num 0
                                 a.plus +
+                                a.delete
+                                    +svg
                         .second.item
                             img(src="assets/images/pigeon.png")
                             p.cost1 Pigeon - $20
@@ -55,6 +64,8 @@ html(lang="uk")
                                 a.minus -
                                 p.num 0
                                 a.plus +
+                                a.delete
+                                    +svg
                         .third.item
                             img(src="assets/images/digitalLife.png")
                             p.cost1 Digital Life - $30
@@ -62,6 +73,8 @@ html(lang="uk")
                                 a.minus -
                                 p.num 0
                                 a.plus +
+                                a.delete
+                                    +svg
                         .fourth.item
                             img(src="assets/images/photography.png")
                             p.cost1 Photography - $40
@@ -69,6 +82,8 @@ html(lang="uk")
                                 a.minus -
                                 p.num 0
                                 a.plus +
+                                a.delete
+                                    +svg
                         .fifth.item
                             img(src="assets/images/cycling.png")
                             p.cost1 Cycling - $50
@@ -76,6 +91,8 @@ html(lang="uk")
                                 a.minus -
                                 p.num 0
                                 a.plus +
+                                a.delete
+                                    +svg
                         .sixth.item
                             img(src="assets/images/creativity.png")
                             p.cost1 Creativity - $60
@@ -83,6 +100,8 @@ html(lang="uk")
                                 a.minus -
                                 p.num 0
                                 a.plus +
+                                a.delete
+                                    +svg
                         .seventh.item
                             img(src="assets/images/workspace.png")
                             p.cost1 Workspace - $70
@@ -90,6 +109,8 @@ html(lang="uk")
                                 a.minus -
                                 p.num 0
                                 a.plus +
+                                a.delete
+                                    +svg
                         .eighth.item
                             img(src="assets/images/dreamCreate.png")
                             p.cost1 Dream Create - $80
@@ -97,6 +118,8 @@ html(lang="uk")
                                 a.minus -
                                 p.num 0
                                 a.plus +
+                                a.delete
+                                    +svg
                         .ninth.item
                             img(src="assets/images/entertainment.png")
                             p.cost1 Entertainment - $90
@@ -104,11 +127,13 @@ html(lang="uk")
                                 a.minus -
                                 p.num 0
                                 a.plus +
+                                a.delete
+                                    +svg
                     hr 
                     p.cost Загальна сума: $0
                     a.cross(href="#")
                         img(src="assets/images/closset.svg")
-                    button Замовити 
+                    button.orderBtn Замовити 
             .main_container.wrapper(id = "back")
                 h1.toChange WELCOME TO STARTUP
                 p.favorite Your Favourite Creative Agency Template
@@ -130,7 +155,8 @@ html(lang="uk")
                         .numberBox.num5(draggable="true")
                             p 5
                     a.cancel_autorization(href="#")
-                            img(src="assets/images/remove.svg")
+                        svg(xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="35" height="35" viewBox="0 0 50 50" style="fill:#FFFFFF;")
+                            path(d="M 25 2 C 12.309534 2 2 12.309534 2 25 C 2 37.690466 12.309534 48 25 48 C 37.690466 48 48 37.690466 48 25 C 48 12.309534 37.690466 2 25 2 z M 25 4 C 36.609534 4 46 13.390466 46 25 C 46 36.609534 36.609534 46 25 46 C 13.390466 46 4 36.609534 4 25 C 4 13.390466 13.390466 4 25 4 z M 32.990234 15.986328 A 1.0001 1.0001 0 0 0 32.292969 16.292969 L 25 23.585938 L 17.707031 16.292969 A 1.0001 1.0001 0 0 0 16.990234 15.990234 A 1.0001 1.0001 0 0 0 16.292969 17.707031 L 23.585938 25 L 16.292969 32.292969 A 1.0001 1.0001 0 1 0 17.707031 33.707031 L 25 26.414062 L 32.292969 33.707031 A 1.0001 1.0001 0 1 0 33.707031 32.292969 L 26.414062 25 L 33.707031 17.707031 A 1.0001 1.0001 0 0 0 32.990234 15.986328 z")
         main
             .services.wrapper.container(id = "services") 
                 h2 SERVICES
@@ -149,10 +175,11 @@ html(lang="uk")
                         p Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sediam nonumy eirmod tempor invidunt ut labore et dolore aliquyam erat, sed diam voluptua. At vero eos et accusam et justo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor et dolore aliquyam erat. Lorem ipsum dolor sit amet. Lorem ipsum eat.
                         p Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sediam nonumy eirtempor invidunt ut labore et dolore aliquyam erat, sed diam voluptua. At vero eos eaccusam et justo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor et dolore aliquyam erat. Loreipsum dolor sit amet. Lorem ipsum dolor et.
                     .men 
-                        +4men(men.man1)
-                        +4men(men.man2, "man2")
-                        +4men(men.man3, "man3")
-                        +4men(men.man4, "man4")
+                        .menWrapper
+                            +4men(men.man1)
+                            +4men(men.man2, "man2")
+                            +4men(men.man3, "man3")
+                            +4men(men.man4, "man4")
                         a.greyBox 
                             span
                         a.greyBox2 
@@ -196,7 +223,7 @@ html(lang="uk")
                         +post(cards.ideas)
                         +post(cards.design, "blog2")
             .fonts.container(id = "clients")
-                .viewport.wrapper
+                .viewport
                     .pictures
                         img(class="img1" src="assets/images/deorham.svg", alt="")
                         img(class="img2" src="assets/images/ratings.svg", alt="")
@@ -230,19 +257,30 @@ html(lang="uk")
                         +application(touch.address)
                         +application(touch.hotline)
                         +application(touch.eMail, "is")
-                    .bot 
+                    form.bot(action="http://localhost/startup/src/send.php", method="POST")
                         .form 
                             .inputs
-                                input.item1(type="text", name="userName", placeholder="YOUR NAME") 
-                                input.item2(type="text", name="userEmail", placeholder="YOUR E-MAIl") 
-                                input.item3(type="text", name="subject", placeholder="YOUR SUBJECT") 
-                                input.item4(type="text", name="companyName", placeholder="COMPANY NAME") 
+                                input.item1(type="text", name="userName", placeholder="YOUR NAME", required) 
+                                input.item2(type="text", name="userEmail", placeholder="YOUR E-MAIL", required) 
+                                input.item3(type="text", name="subject", placeholder="YOUR SUBJECT", required) 
+                                input.item4(type="text", name="companyName", placeholder="COMPANY NAME", required) 
                             textarea.item5(name="message" placeholder="WRITE YOUR MESSAGE")
                         .send 
-                            button(type="submit") SEND MESSAGE
+                            a.check(href="#") SEND MESSAGE
                             p 
                                 span.star.red *  
-                                | We’ll contact you as as possible. We don’t reply on Monday.
+                                | We’ll contact you as soon as possible. We don’t reply on Monday.
+                        .popupSend
+                            .look
+                                p.userName 
+                                p.userEmail 
+                                p.subject 
+                                p.companyName 
+                                p.message
+                            hr
+                            .buttons 
+                                a.correct(href="#") CORRECT
+                                button(type="submit") SEND MESSAGE
         footer.container
             .images 
                 a  
