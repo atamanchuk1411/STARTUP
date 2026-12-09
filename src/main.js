@@ -8,6 +8,7 @@ const extra = ". Lorem ipsum dolor sit amet consectetur adipisicing elit. Facili
 const header = document.querySelector(".header");
 const parallax = document.querySelectorAll(".parallax")
 const changeTexts = document.querySelector(".changeTexts")
+const closeMenu = document.querySelectorAll(".menu a")
 
 open_popup.addEventListener("click", function(e){
     e.preventDefault()
@@ -18,7 +19,9 @@ open_popup.addEventListener("click", function(e){
 })
 
 function closeBurger(e) {
-    e.preventDefault()
+    if (e) {
+        e.preventDefault()
+    }
     black.classList.remove('di-block')
     black.style.zIndex = "3"
     popup.classList.remove('di-block')
@@ -27,10 +30,21 @@ function closeBurger(e) {
 
 cancel_popup.addEventListener("click", closeBurger)
 black.addEventListener("click", closeBurger)
+for (let i = 0; i < closeMenu.length; i++) {
+    closeMenu[i].addEventListener("click", function () {
+        if (window.innerWidth < 800) {
+            setTimeout(function () {
+                closeBurger();
+            }, 100);
+        }
+    });
+}
 
 const btnCheck = document.querySelector(".check");
+const btnSend = document.querySelector("button.sendRight");
 const popupSend = document.querySelector(".popupSend");
 const correct = document.querySelector(".correct");
+const crossSend = document.querySelector(".closeForm");
 
 const nameInput = document.querySelector(".item1");
 const emailInput = document.querySelector(".item2");
@@ -53,43 +67,137 @@ function closeSend(e) {
     black.classList.remove('di-block');
 }
 
-btnCheck.addEventListener("click", function (e) {
-    e.preventDefault();
-    if (nameInput.value) {
-        outName.textContent = "Name: " + nameInput.value;
-    } else {
-        outName.textContent = "Please enter your name";
-    }
-    if (emailInput.value) {
-        if (emailRegex.test(emailInput.value)) {
-            outEmail.textContent = "Email: " + emailInput.value;
-        } else {
-            alert("Некоректний email")
-            outEmail.textContent = "Please correct your email";
+const form = document.querySelector("form.bot");
+const key = "contactFormData";
+
+if (form) {
+    const saved = localStorage.getItem(key);
+
+    if (saved) {
+        const data = JSON.parse(saved);
+        if (nameInput) {
+            if (data.userName) {
+                nameInput.value = data.userName;
+            } else {
+                nameInput.value = "";
+            }
         }
-    } else {
-        outEmail.textContent = "Please enter your email";
+        if (emailInput) {
+            if (data.userEmail) {
+                emailInput.value = data.userEmail;
+            } else {
+                emailInput.value = "";
+            }
+        }
+        if (subjectInput) {
+            if (data.subject) {
+                subjectInput.value = data.subject;
+            } else {
+                subjectInput.value = "";
+            }
+        }
+        if (companyInput) {
+            if (data.companyName) {
+                companyInput.value = data.companyName;
+            } else {
+                companyInput.value = "";
+            }
+        }
+        if (messageInput) {
+            if (data.message) {
+                messageInput.value = data.message;
+            } else {
+                messageInput.value = "";
+            }
+        }
     }
-    if (subjectInput.value) {
-        outSubject.textContent = "Subject: " + subjectInput.value;
-    } else {
-        outSubject.textContent = "Please enter your subject";
+
+    function saveData() {
+        let nameValue = "";
+        let emailValue = "";
+        let subjectValue = "";
+        let companyValue = "";
+        let messageValue = "";
+        if (nameInput) {
+            nameValue = nameInput.value;
+        } else {
+            nameValue = "";
+        }
+        if (emailInput) {
+            emailValue = emailInput.value;
+        } else {
+            emailValue = "";
+        }
+        if (subjectInput) {
+            subjectValue = subjectInput.value;
+        } else {
+            subjectValue = "";
+        }
+        if (companyInput) {
+            companyValue = companyInput.value;
+        } else {
+            companyValue = "";
+        }
+        if (messageInput) {
+            messageValue = messageInput.value;
+        } else {
+            messageValue = "";
+        }
+        const currentData = {
+            userName: nameValue,
+            userEmail: emailValue,
+            subject: subjectValue,
+            companyName: companyValue,
+            message: messageValue
+        };
+        localStorage.setItem(key, JSON.stringify(currentData));
     }
-    if (companyInput.value) {
-        outCompany.textContent = "Company name: " + companyInput.value;
-    } else {
-        outCompany.textContent = "Please enter company name";
+
+    btnCheck.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (nameInput.value) {
+            outName.textContent = "Name: " + nameInput.value;
+        } else {
+            outName.textContent = "Please enter your name";
+        }
+        if (emailInput.value) {
+            if (emailRegex.test(emailInput.value)) {
+                outEmail.textContent = "Email: " + emailInput.value;
+            } else {
+                alert("Некоректний email");
+                outEmail.textContent = "Please correct your email";
+            }
+        } else {
+            outEmail.textContent = "Please enter your email";
+        }
+        if (subjectInput.value) {
+            outSubject.textContent = "Subject: " + subjectInput.value;
+        } else {
+            outSubject.textContent = "Please enter your subject";
+        }
+        if (companyInput.value) {
+            outCompany.textContent = "Company name: " + companyInput.value;
+        } else {
+            outCompany.textContent = "Please enter company name";
+        }
+        if (messageInput.value) {
+            outMessage.textContent = "Message: " + messageInput.value;
+        }
+        popupSend.style.opacity = "1";
+        popupSend.style.pointerEvents = "auto";
+        black.classList.add('di-block');
+    });
+
+    if (btnSend) {
+        btnSend.addEventListener("click", function () {
+            saveData();
+        });
     }
-    if (messageInput.value) {
-        outMessage.textContent = "Message: " + messageInput.value;
-    }
-    popupSend.style.opacity = "1";
-    popupSend.style.pointerEvents = "auto";
-    black.classList.add('di-block');
-});
+}
 
 correct.addEventListener("click", closeSend);
 black.addEventListener("click", closeSend);
+crossSend.addEventListener("click", closeSend);
 
 document.querySelectorAll(".read").forEach((read) => {
     let add = false;
@@ -487,6 +595,24 @@ const addButton = document.querySelectorAll(".view");
 const totalCost = document.querySelector(".cost");
 const cardItems = document.querySelectorAll(".purchases .item");
 const noti = document.querySelector(".not")
+const notiText = document.querySelector(".not p")
+
+function getTotalCount() {
+    let totalCount = 0;
+    cardItems.forEach((item) => {
+        totalCount += Number(item.querySelector(".num").textContent);
+    });
+    return totalCount;
+}
+
+function updateNotiCount() {
+    const totalCount = getTotalCount();
+    if (totalCount > 0) {
+        notiText.textContent = totalCount;
+    } else {
+        notiText.textContent = 0;
+    }
+}
 
 function saveCart() {
     const list = []
@@ -520,6 +646,7 @@ function updateTotal() {
         }
     })
     totalCost.textContent = `Загальна сума: $${total}`
+    updateNotiCount()
     saveCart()
 }
 
@@ -542,9 +669,9 @@ addButton.forEach((btn) => {
             num.textContent = 1
         }
         updateTotal()
-        noti.style.opacity = "1";
+        notiText.textContent = "+1";
         setTimeout(function() {
-            noti.style.opacity = "0";
+            updateNotiCount();
         }, 2000);
     })
 })
@@ -716,109 +843,3 @@ function closeAu(e) {
 
 cancel_autorization.addEventListener("click", closeAu)
 black.addEventListener("click", closeAu)
-
-const form = document.querySelector("form.bot");
-const key = "contactFormData";
-
-if (form) {
-    const nameInput = form.querySelector('input[name="userName"]');
-    const emailInput = form.querySelector('input[name="userEmail"]');
-    const subjectInput = form.querySelector('input[name="subject"]');
-    const companyInput = form.querySelector('input[name="companyName"]');
-    const messageInput = form.querySelector('textarea[name="message"]');
-
-    const fields = [
-        nameInput,
-        emailInput,
-        subjectInput,
-        companyInput,
-        messageInput
-    ];
-
-    const saved = localStorage.getItem(key);
-
-    if (saved) {
-        const data = JSON.parse(saved);
-        if (nameInput) {
-            if (data.userName) {
-                nameInput.value = data.userName;
-            } else {
-                nameInput.value = "";
-            }
-        }
-        if (emailInput) {
-            if (data.userEmail) {
-                emailInput.value = data.userEmail;
-            } else {
-                emailInput.value = "";
-            }
-        }
-        if (subjectInput) {
-            if (data.subject) {
-                subjectInput.value = data.subject;
-            } else {
-                subjectInput.value = "";
-            }
-        }
-        if (companyInput) {
-            if (data.companyName) {
-                companyInput.value = data.companyName;
-            } else {
-                companyInput.value = "";
-            }
-        }
-        if (messageInput) {
-            if (data.message) {
-                messageInput.value = data.message;
-            } else {
-                messageInput.value = "";
-            }
-        }
-    }
-    function saveData() {
-        let nameValue = "";
-        let emailValue = "";
-        let subjectValue = "";
-        let companyValue = "";
-        let messageValue = "";
-        if (nameInput) {
-            nameValue = nameInput.value;
-        } else {
-            nameValue = "";
-        }
-        if (emailInput) {
-            emailValue = emailInput.value;
-        } else {
-            emailValue = "";
-        }
-        if (subjectInput) {
-            subjectValue = subjectInput.value;
-        } else {
-            subjectValue = "";
-        }
-        if (companyInput) {
-            companyValue = companyInput.value;
-        } else {
-            companyValue = "";
-        }
-        if (messageInput) {
-            messageValue = messageInput.value;
-        } else {
-            messageValue = "";
-        }
-        const currentData = {
-            userName: nameValue,
-            userEmail: emailValue,
-            subject: subjectValue,
-            companyName: companyValue,
-            message: messageValue
-        };
-        localStorage.setItem(key, JSON.stringify(currentData));
-    }
-    for (let i = 0; i < fields.length; i++) {
-        const field = fields[i];
-        if (field) {
-            field.addEventListener("input", saveData);
-        }
-    }
-}
